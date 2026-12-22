@@ -1,6 +1,12 @@
 # 🛒 ShopKart — Modern Full-Stack E-Commerce Platform
 
-A production-grade, end-to-end MERN stack e-commerce web application built strictly according to curriculum guidelines across **Labs 01 to 06**.
+[Try the ShopKart catalog demo](https://ankushsingh21123-blip.github.io/shopkart/) · Search for `Pulse+`, sort the six sample products or build a kit to compare prices. The demo shares the storefront’s React catalog and search controls. All selections stay in memory. The demo has no accounts, payment flow or backend connection.
+
+### Reproduce the demo
+
+In `frontend/`, run `npm ci` and `npm run build:demo`. Serve the generated `docs/` folder at the repository root with a static server. Use `python frontend/demo/check.py` from the repository root with Python Playwright and Chrome installed to exercise the published files locally. The normal storefront still uses `npm run build` and the backend described below.
+
+An end-to-end MERN stack e-commerce web application built strictly according to curriculum guidelines across **Labs 01 to 06**.
 
 ---
 

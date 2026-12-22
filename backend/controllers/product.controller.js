@@ -47,6 +47,11 @@ const createProduct = async (req, res) => {
   }
 };
 
+// Shopper input is literal text, including punctuation such as [ and +.
+function literal(value) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
 // @desc    Get all products with filtering, searching, and sorting
 // @route   GET /products
 // @access  Public
@@ -57,11 +62,11 @@ const getProducts = async (req, res) => {
 
     const searchQuery = search || q;
     if (searchQuery && searchQuery.trim() !== '') {
-      filter.name = { $regex: searchQuery.trim(), $options: 'i' };
+      filter.name = { $regex: literal(searchQuery.trim()), $options: 'i' };
     }
 
     if (category && category.trim() !== '' && category.toLowerCase() !== 'all') {
-      filter.category = { $regex: new RegExp(`^${category.trim()}$`, 'i') };
+      filter.category = { $regex: new RegExp(`^${literal(category.trim())}$`, 'i') };
     }
 
     let sortOptions = { createdAt: -1 }; // default newest first

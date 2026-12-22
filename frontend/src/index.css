@@ -302,7 +302,7 @@ a {
 /* Product Card Grid */
 .product-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
   gap: 1.75rem;
   margin: 2rem 0;
 }
@@ -545,4 +545,12 @@ a {
   .nav-links span.link-text {
     display: none;
   }
+}
+
+.catalog-search > div, .catalog-search select { min-width: 0; }
+.state-container { overflow-wrap: anywhere; }
+@media (max-width: 560px) {
+  .catalog-search > div { flex: 1 1 100% !important; }
+  .catalog-search input, .catalog-search select { font-size: 1rem; }
+  .state-container { padding: 1.25rem; }
 }

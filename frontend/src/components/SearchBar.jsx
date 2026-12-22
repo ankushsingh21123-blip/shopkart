@@ -12,7 +12,7 @@ const SearchBar = ({
 }) => {
   return (
     <div
-      className="glass-panel"
+      className="glass-panel catalog-search"
       style={{
         padding: '1.25rem',
         marginBottom: '2rem',
@@ -33,6 +33,7 @@ const SearchBar = ({
         <input
           type="text"
           placeholder="Search products by name..."
+          aria-label="Search products"
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           className="form-input"
@@ -44,6 +45,7 @@ const SearchBar = ({
       <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flex: '0 1 200px' }}>
         <Filter size={16} color="var(--text-dim)" />
         <select
+          aria-label="Category"
           value={category}
           onChange={(e) => setCategory(e.target.value)}
           className="form-select"
@@ -61,6 +63,7 @@ const SearchBar = ({
       <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flex: '0 1 210px' }}>
         <ArrowUpDown size={16} color="var(--text-dim)" />
         <select
+          aria-label="Sort products"
           value={sortBy}
           onChange={(e) => setSortBy(e.target.value)}
           className="form-select"
